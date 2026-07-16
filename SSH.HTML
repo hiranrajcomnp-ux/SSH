@@ -1,1 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Setup Guide: Windows to Linux</title>
 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #d9f3ff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #203a43;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2c5364;
+            padding-bottom: 10px;
+        }
+
+        ol {
+            padding-left: 25px;
+        }
+
+        ol li {
+            margin: 8px 0;
+        }
+
+        .command-box {
+            background: #1e1e1e;
+            color: #00ff88;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: Consolas, monospace;
+            font-size: 16px;
+            overflow-x: auto;
+        }
+
+        .example {
+            background: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .important {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #203a43;
+            color: white;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🔐 SSH Setup Guide</h1>
+        <p>Windows to Linux Remote Connection</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Windows Setup -->
+        <section class="card">
+            <h2>🪟 On Windows: Enable SSH Server</h2>
+
+            <ol>
+                <li>Open <strong>Settings</strong>.</li>
+                <li>Go to <strong>Apps</strong>.</li>
+                <li>Select <strong>Optional Features</strong>.</li>
+                <li>Click <strong>Add a feature</strong>.</li>
+                <li>Search for <strong>OpenSSH Server</strong>.</li>
+                <li>Click <strong>Install</strong>.</li>
+                <li>Open <strong>Windows Defender Firewall with Advanced Security</strong>.</li>
+                <li>Select <strong>Inbound Rules</strong>.</li>
+                <li>Click <strong>New Rule</strong>.</li>
+                <li>Choose <strong>Port</strong>.</li>
+                <li>Select <strong>TCP</strong>.</li>
+                <li>Enter <strong>22</strong> as the specific port.</li>
+                <li>Click <strong>Allow the connection</strong>.</li>
+                <li>Finish and save the firewall rule.</li>
+                <li>Press <strong>Win + R</strong>.</li>
+                <li>Type <strong>services.msc</strong>.</li>
+                <li>Find <strong>OpenSSH SSH Server</strong>.</li>
+                <li>Right-click and select <strong>Start</strong>.</li>
+                <li>Set <strong>Startup type</strong> to <strong>Automatic</strong>.</li>
+            </ol>
+
+            <div class="important">
+                <strong>Important:</strong> SSH normally uses TCP port 22.
+                Make sure the Windows firewall allows incoming connections on this port.
+            </div>
+        </section>
+
+
+        <!-- Linux Connection -->
+        <section class="card">
+            <h2>🐧 On Linux: Connect to Windows</h2>
+
+            <p>Open the Linux Terminal and run the following command:</p>
+
+            <div class="command-box">
+                ssh username@windows_ip_address
+            </div>
+
+            <div class="example">
+                <strong>Example:</strong>
+
+                <div class="command-box">
+                    ssh hiran@192.168.1.100
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Find IP Address -->
+        <section class="card">
+            <h2>🌐 Find Windows IP Address</h2>
+
+            <p>To find the IP address of your Windows computer:</p>
+
+            <ol>
+                <li>Open <strong>Command Prompt</strong>.</li>
+                <li>Run the following command:</li>
+            </ol>
+
+            <div class="command-box">
+                ipconfig
+            </div>
+
+            <p>
+                Look for the <strong>IPv4 Address</strong>.
+            </p>
+
+            <div class="example">
+                <strong>Example IPv4 Address:</strong>
+                <br>
+                192.168.1.100
+            </div>
+        </section>
+
+
+        <!-- Connection Flow -->
+        <section class="card">
+            <h2>🔄 SSH Connection Flow</h2>
+
+            <div class="command-box">
+                Linux Machine
+                      │
+                      │  SSH Connection
+                      │  Port 22
+                      ▼
+                Windows SSH Server
+            </div>
+
+            <p>
+                The Linux machine connects to the Windows computer using the
+                SSH protocol over TCP port 22.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SSH Setup Guide | Windows to Linux Connection</p>
+    </footer>
+
+</body>
+</html>
